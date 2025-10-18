@@ -1,0 +1,87 @@
+/* styles.css - Rose gold + black luxury theme (polished) */
+:root{
+  --bg:#0b0b0b;
+  --text:#f7f5f4;
+  --muted:#bdb7b4;
+  --rose:#b76e65;
+  --rose-2:#c08a7f;
+  --accent:linear-gradient(90deg, rgba(183,110,101,1) 0%, rgba(192,138,127,1) 100%);
+  --container:1100px;
+  --radius:10px;
+  --transition:200ms;
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Helvetica Neue", Arial; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased}
+a{color:inherit}
+.container{max-width:var(--container);margin:0 auto;padding:2rem}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:0.9rem;text-decoration:none;color:inherit}
+.logo{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#111}
+.brand-text{line-height:1}
+.name{display:block;font-weight:700}
+.title{display:block;font-size:0.85rem;color:var(--muted)}
+
+/* Header */
+.site-header{border-bottom:1px solid rgba(255,255,255,0.04);position:sticky;top:0;background:linear-gradient(180deg, rgba(11,11,11,0.92), rgba(11,11,11,0.88));backdrop-filter:blur(4px);z-index:40;padding:0.5rem 0}
+.nav-toggle{display:none;background:none;border:0;color:var(--text);font-size:1.4rem}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem;align-items:center}
+.site-nav a{color:var(--text);text-decoration:none;padding:0.5rem 0.6rem;border-radius:6px}
+.site-nav a.cta{background:var(--rose);color:#fff;padding:0.5rem 0.9rem}
+
+/* Hero */
+.hero{padding:4rem 0}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center}
+.hero-copy h1{font-size:2.2rem;margin:0 0 0.6rem}
+.accent{background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);margin-bottom:1rem}
+.hero-cta .btn{margin-right:0.6rem}
+.hero-image img{width:100%;height:auto;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+
+/* Keller Williams banner */
+.kw-banner{margin-top:1rem;padding:0.6rem 1rem;border-radius:8px;background:linear-gradient(90deg, rgba(183,110,101,0.08), rgba(192,138,127,0.04));text-align:center;color:var(--text);border:1px solid rgba(255,255,255,0.02)}
+
+/* Buttons */
+.btn{display:inline-block;padding:0.65rem 1rem;border-radius:8px;text-decoration:none;border:1px solid rgba(255,255,255,0.06);transition:var(--transition)}
+.btn-primary{background:linear-gradient(90deg,var(--rose),var(--rose-2));color:#fff;border:0}
+.btn-outline{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06)}
+
+/* Sections */
+.section{padding:3rem 0}
+.section-sub{color:var(--muted);margin-top:0.25rem}
+.listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;margin-top:1.2rem}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.card-body{padding:0.9rem}
+.card h3{margin:0 0 0.3rem;font-size:1rem}
+.card p{margin:0;color:var(--muted);font-size:0.9rem}
+
+.alt{background:rgba(255,255,255,0.01);border-top:1px solid rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.02)}
+.split{display:flex;gap:2rem;align-items:center}
+.split-left{flex:1}
+.split-right{flex:0 0 320px}
+.agent-photo{width:100%;height:auto;border-radius:10px;object-fit:cover}
+.testimonials{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+blockquote{background:rgba(255,255,255,0.02);padding:1rem;border-radius:8px;margin:0}
+blockquote cite{display:block;margin-top:0.6rem;color:var(--muted);font-size:0.9rem}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 320px;gap:1.2rem}
+.contact-form label{display:block;margin-bottom:0.6rem;color:var(--muted)}
+.contact-form input,.contact-form textarea{width:100%;padding:0.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+.form-actions{display:flex;gap:0.7rem;margin-top:0.6rem;align-items:center}
+
+/* Footer */
+.site-footer{padding:1.5rem 0;border-top:1px solid rgba(255,255,255,0.03);text-align:center;color:var(--muted)}
+.sr-only{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .split{flex-direction:column}
+  .contact-grid{grid-template-columns:1fr}
+  .site-nav{display:none}
+  .nav-toggle{display:inline-block}
+  .site-nav[aria-expanded="true"]{display:block}
+}
